@@ -1,0 +1,76 @@
+"use client";
+
+interface ConsentCheckboxesProps {
+  infoConsent: boolean;
+  privacyConsent: boolean;
+  infoError?: string;
+  privacyError?: string;
+  disabled?: boolean;
+  aiCheckMode?: boolean;
+  onInfoChange: (checked: boolean) => void;
+  onPrivacyChange: (checked: boolean) => void;
+}
+
+export function ConsentCheckboxes({
+  infoConsent,
+  privacyConsent,
+  infoError,
+  privacyError,
+  disabled = false,
+  aiCheckMode = false,
+  onInfoChange,
+  onPrivacyChange,
+}: ConsentCheckboxesProps) {
+  return (
+    <div className="consent-group">
+      <div>
+        <label className="consent-row">
+          <input
+            type="checkbox"
+            checked={infoConsent}
+            disabled={disabled}
+            onChange={(e) => onInfoChange(e.target.checked)}
+          />
+          <span>
+            {aiCheckMode
+              ? "I confirm my information is accurate and I agree to my resume being analysed using AI tools and cloud services to generate this free feedback report."
+              : "I confirm my information is accurate and I agree to my details being used, including through AI writing tools and cloud services, to prepare my resume."}{" "}
+            <span className="field__required">*</span>
+          </span>
+        </label>
+        {infoError && (
+          <p className="field__error" role="alert">
+            {infoError}
+          </p>
+        )}
+      </div>
+
+      <div>
+        <label className="consent-row">
+          <input
+            type="checkbox"
+            checked={privacyConsent}
+            disabled={disabled}
+            onChange={(e) => onPrivacyChange(e.target.checked)}
+          />
+          <span>
+            I have read the{" "}
+            <a
+              href="https://resumehelp.in/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Privacy Notice
+            </a>
+            . <span className="field__required">*</span>
+          </span>
+        </label>
+        {privacyError && (
+          <p className="field__error" role="alert">
+            {privacyError}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
